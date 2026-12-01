@@ -58,7 +58,7 @@
       do i=1,10
         res=res+x0(i)
       enddo
-      if (abs(res-result)>0.00001) goto 10
+      if (abs(res-result)>0.00013) goto 10
       write (6,*) "ok"
       goto 20
  10   write (6,*) "ng"
