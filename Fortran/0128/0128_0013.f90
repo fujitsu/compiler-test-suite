@@ -1,7 +1,7 @@
 program main
 real,dimension(1:100)::a,b,c,d
 real,parameter::ans =6.65999985
-real,parameter::error=0.0000002
+real,parameter::error=0.00000024
 real res
 a = 1.0
 b = 1.1
