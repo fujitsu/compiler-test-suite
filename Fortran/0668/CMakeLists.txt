@@ -1,5 +1,7 @@
 llvm_singlesource_fujitsu(PREFIX "Fujitsu-Fortran-")
 llvm_set_own_fortran_module_directory()
+set_property(SOURCE 0668_0105.f APPEND PROPERTY COMPILE_OPTIONS "-fcomplex-arithmetic=full")
+set_property(TARGET Fujitsu-Fortran-0668_0105 APPEND PROPERTY LINK_OPTIONS "-fcomplex-arithmetic=full")
 if(TEST_SUITE_FUJITSU_ENABLE_${llvm_test_lang}_NON_OPENMP)
   set_property(SOURCE 0668_0304.f APPEND PROPERTY COMPILE_OPTIONS "-ffp-contract=off")
   set_property(SOURCE 0668_0319.f APPEND PROPERTY COMPILE_OPTIONS "-ffp-contract=off")
