@@ -1,2 +1,6 @@
 llvm_singlesource_fujitsu(PREFIX "Fujitsu-Fortran-")
 llvm_set_own_fortran_module_directory()
+set_property(SOURCE 0068_0010.f90 APPEND PROPERTY COMPILE_OPTIONS "-fcomplex-arithmetic=full")
+set_property(TARGET Fujitsu-Fortran-0068_0010 APPEND PROPERTY LINK_OPTIONS "-fcomplex-arithmetic=full")
+set_property(SOURCE 0068_0012.f90 APPEND PROPERTY COMPILE_OPTIONS "-fcomplex-arithmetic=full")
+set_property(TARGET Fujitsu-Fortran-0068_0012 APPEND PROPERTY LINK_OPTIONS "-fcomplex-arithmetic=full")
