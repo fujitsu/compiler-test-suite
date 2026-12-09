@@ -32,6 +32,7 @@ set(cxx23_sources
     utf8_source_encoding.cpp
     char8_t_compatibility.cpp
     wchar_t_requirements.cpp
+    static_subscript_operator.cpp
 
     # P2223R2
     # GCC/Clang emit warnings for backslash-newline separated by space.
