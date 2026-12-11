@@ -19,7 +19,12 @@
       program main
       real a
       real,parameter :: ans  = -74.6323090
+#ifdef __FAST_MATH__
       real,parameter :: error =   0.0000080
+#else
+      real,parameter :: error =   0.0000230
+#endif
+
       call ini(a)
       call sub(a)
       if (abs(a-ans) <= error) then

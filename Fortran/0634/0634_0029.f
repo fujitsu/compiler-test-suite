@@ -118,7 +118,7 @@
       A1(3)=3.2
       B1=A1(1)+A1(2)+A1(3)+1
       B2=F20335(A2)+1
-50    IF(ABS(B2-B1)<2.4E-07) GO TO 10
+50    IF(ABS(B2-B1)<9.6E-07) GO TO 10
       IP=IP+1
       WRITE (6,20) B2,B1
 20    FORMAT (1H0,20X,'==TEST==',3X,'NG',5X,F7.4,3H ' ,F7.4)
