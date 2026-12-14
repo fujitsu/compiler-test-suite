@@ -1,27 +1,14 @@
-//===-- consteval_propagation.cpp -----------------------------------------===//
-//
-// C++23 P2564R3 (DR): consteval needs to propagate up
-//
-// Feature:
-//   Propagation of immediate function requirements from consteval calls
-//   to enclosing constexpr function template specializations and lambdas.
-//
-// Purpose:
-//   Verify that:
-//   1. A consteval function can be evaluated at compile time.
-//   2. A constexpr function template specialization is promoted to an
-//      immediate function when it contains a non-constant consteval call.
-//   3. A constexpr function template specialization is not promoted when
-//      the consteval call is already a constant expression.
-//   4. A lambda can be promoted to an immediate function.
-//   5. A promoted immediate function can be used in constant expressions.
-//
-// Run:
-//   clang++ -std=c++23 -Wall -Wextra -Werror consteval_propagation.cpp
-//
-//===----------------------------------------------------------------------===//
+/*
+ * FEATURE: C++23 P2564R3 (DR) "consteval needs to propagate up"
+ * SPEC: P2564R3
+ * PURPOSE: Verify that consteval function calls propagate immediate function
+ *          requirements to enclosing constexpr function template specializations
+ *          and lambdas.
+ * RUN: clang++ -std=c++23 -Wall -Wextra -Werror consteval_propagation.cpp
+ */
 
 #include <algorithm>
+#include <cstdlib>
 
 // Test 1: Basic consteval function evaluation.
 
@@ -90,7 +77,7 @@ int main()
     int result = calculate_with_constant(value);
 
     if (result != 25)
-        return 1;
+        return EXIT_FAILURE;
 
-    return 0;
+    return EXIT_SUCCESS;
 }
