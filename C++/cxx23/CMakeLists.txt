@@ -34,6 +34,7 @@ set(cxx23_sources
     wchar_t_requirements.cpp
     static_subscript_operator.cpp
     static_constexpr_in_constexpr.cpp
+    range_for_lifetime_extension.cpp
 
     # P2223R2
     # GCC/Clang emit warnings for backslash-newline separated by space.
