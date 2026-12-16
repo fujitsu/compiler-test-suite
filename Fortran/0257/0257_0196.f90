@@ -1,11 +1,11 @@
          interface
           function f(dmy , loc1)
            integer :: f,dmy(5)
-           integer*4::loc1
+           integer(8)::loc1
          end function
           subroutine sub(dmy,loc1)
           integer::dmy(5)
-          integer*4::loc1
+          integer(8)::loc1
           end subroutine
          end interface
           type ty
@@ -16,7 +16,7 @@
           procedure(sub),pointer :: dptr2
           integer,target :: ii(5) = [1,2,3,4,5]
           integer,target :: ii2(5) = [1,2,3,4,5]
-          integer*4::l
+          integer(8)::l
           type(ty)::obj
           obj%ptr1=>ii
           obj%ptr2=>ii2(1:5:1)
@@ -33,7 +33,7 @@
           procedure(sub),pointer :: dptr4
           integer,target::x(5) =[1,2,3,4,5]
           type(ty)::obj
-          integer*4::l
+          integer(8)::l
           l = loc(x)
           obj%ptr1=>x(:)
            call dptr4(obj%ptr1(:),l)
@@ -42,14 +42,14 @@
          function f(dmy, loc1)
           integer :: f
           integer ::dmy(5)
-           integer*4::loc1
+           integer(8)::loc1
           f= dmy(1)
          if(loc(dmy).ne.loc1)print*,"101",loc(dmy),loc1
          if(any(dmy.ne.[1,2,3,4,5]))print*,"102" ,dmy
          end function
          subroutine sub(dmy,loc1)
          integer::dmy(5)
-         integer*4::loc1
+         integer(8)::loc1
          if(loc(dmy).ne.loc1)print*,"201", loc(dmy) ,loc1
          if(any(dmy.ne.[1,2,3,4,5]))print*,"202",dmy
          end subroutine

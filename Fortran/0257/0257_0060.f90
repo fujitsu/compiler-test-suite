@@ -1,7 +1,7 @@
          interface
           subroutine sub(dmy,loc1)
            integer::dmy(5)
-          integer*4::loc1
+          integer(8)::loc1
           end subroutine
          end interface
           procedure(sub),pointer :: dptr2
@@ -14,7 +14,7 @@
           integer,target::x(5) =[1,2,3,4,5]
           integer,pointer::ptr1(:)
           integer::k
-          integer*4::l
+          integer(8)::l
           k=1
           l = loc(x)
           ptr1=>x(1:5:k)
@@ -23,7 +23,7 @@
          end
          subroutine sub(dmy,loc1)
           integer::dmy(5)
-         integer*4::loc1
+         integer(8)::loc1
          if(loc(dmy).ne.loc1)print*,"201", loc(dmy) ,loc1
          if(any(dmy.ne.[1,2,3,4,5]))print*,"202",dmy
          end subroutine

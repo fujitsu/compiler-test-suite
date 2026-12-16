@@ -1,9 +1,11 @@
 call s()
-call s()
+call s([1])
 print *,'pass'
 contains
 subroutine s(a)
 integer,dimension(:),optional::a
-if(sizeof(a)/=0) print *,'err'
-end subroutine
+if(present(a)) then
+    if(sizeof(a)/=4) print *,'err'
+endif
+end subroutine s
 end
