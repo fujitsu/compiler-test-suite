@@ -4,7 +4,7 @@ module m1
      integer:: x2=2
   end type
  type y
-   integer:: y1
+   integer:: y1=0
    type(x),pointer:: y2=>null()
   end type
 contains
