@@ -36,6 +36,7 @@ set(cxx23_sources
     static_constexpr_in_constexpr.cpp
     consteval_propagation.cpp
     range_for_lifetime_extension.cpp
+    unicode_standard_reference.cpp
 
     # P2223R2
     # GCC/Clang emit warnings for backslash-newline separated by space.
