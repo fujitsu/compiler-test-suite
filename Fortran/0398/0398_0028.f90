@@ -1,5 +1,5 @@
 module m1
-integer,parameter:: k1=30,k2=10,k3=50,k4=100
+integer,parameter:: k1=30,k2=10,k3=50,k4=10
 integer:: a(k1,k2,k3+1,k4)
 integer:: b(k1,k2,k3+1,k4)
 contains
