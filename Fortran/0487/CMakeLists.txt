@@ -49,6 +49,9 @@ set(openmp_tests
   0487_0427
 )
 file(COPY lit.local.cfg DESTINATION "${CMAKE_CURRENT_BINARY_DIR}")
+if(CMAKE_Fortran_COMPILER_ID STREQUAL "LLVMFlang")
+  llvm_singlesource_compile_only_file(0487_0159.f90 PREFIX "Fujitsu-Fortran-")
+endif()
 llvm_singlesource_compile_only_file(0487_0144.f90 PREFIX "Fujitsu-Fortran-")
 llvm_singlesource_compile_only_file(0487_0173.f90 PREFIX "Fujitsu-Fortran-")
 llvm_singlesource_compile_only_file(0487_0311.f90 PREFIX "Fujitsu-Fortran-")
