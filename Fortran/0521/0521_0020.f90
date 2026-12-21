@@ -14,11 +14,11 @@ i3=2
  enddo
  enddo
 !$omp endsimd
-if( i3 .ne. 11) print *,'ng3'
+if( i2 .ne. 11) print *,'ng3',i2
 end do
 !$omp  end do
 !$omp  endparallel
-if( i3 .ne. 1) print *,'ng3'
+if( i3 .ne. 1) print *,'ng4',i3
 
 
 

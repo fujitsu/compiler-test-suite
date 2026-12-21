@@ -4,7 +4,7 @@ b=1
 !$omp  parallel
 do j1=1,2
 enddo
-!$omp  master
+!$omp  masked
 i3=2
 !$omp  simd collapse(2)
  do i1=1,10
@@ -19,8 +19,8 @@ i3=2
  enddo
  enddo
 !$omp endsimd
-if( i3 .ne. 11) print *,'ng3'
-!$omp  endmaster
+if( i2 .ne. 11) print *,'ng3'
+!$omp  end masked
 !$omp  endparallel
 print *,"pass"
 end
