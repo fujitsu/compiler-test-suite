@@ -1,6 +1,6 @@
 subroutine sub01(arg01)
 character(*),pointer :: arg01
-character(20),target :: ttt01 = "abcde"
+character(10),target :: ttt01 = "abcde"
 
 allocate(arg01)
 arg01 => ttt01
@@ -23,7 +23,7 @@ end subroutine
 
 subroutine sub02(arg01)
 character(*),pointer :: arg01
-character(20),target :: ttt01 = "abcde"
+character(10),target :: ttt01 = "abcde"
 
 allocate(arg01)
 arg01 => ttt01

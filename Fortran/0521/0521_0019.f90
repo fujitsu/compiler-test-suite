@@ -15,12 +15,12 @@ i3=2
  enddo
  enddo
 !$omp endsimd
-if( i3 .ne. 11) print *,'ng3'
+if( i2 .ne. 11) print *,'ng3',i2
 end do
 !$omp  end ordered
 end do
 !$omp  endparallel do
-if( i3 .ne. 1) print *,'ng3'
+if( i3 .ne. 1) print *,'ng3',i3
 print *,"pass"
 end
 

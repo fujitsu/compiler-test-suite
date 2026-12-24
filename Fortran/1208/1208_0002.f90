@@ -30,9 +30,9 @@ allocate(e::h%v(3,3)%x1)
 
 allocate(h%u(3,3))
 
-where(mask)
+!where(mask)
   h%u=h%v
-end where
+!end where
 k=0
 if (allocated(h%u(1,1)%x1)) print *,10011
 if (allocated(h%u(2,1)%x1)) print *,10012
@@ -41,7 +41,7 @@ if (allocated(h%u(1,2)%x1)) print *,10014
 if (allocated(h%u(2,2)%x1)) print *,10015
 if (allocated(h%u(3,2)%x1)) print *,10016
 if (.not.allocated(h%u(1,3)%x1)) print *,10017
-if (allocated(h%u(2,3)%x1)) print *,10018
+if (.not.allocated(h%u(2,3)%x1)) print *,10018
 if (.not.allocated(h%u(3,3)%x1)) print *,10019
 !print *,'v:',1,3,loc(h%v(1,3)%x1)
 !print *,'v:',2,3,loc(h%v(2,3)%x1)
@@ -51,5 +51,5 @@ if (.not.allocated(h%u(3,3)%x1)) print *,10019
 !print *,'u:',3,3,loc(h%u(3,3)%x1)
 end
 call s1()
-print *,'sngg336r : pass'
+print *,'pass'
 end

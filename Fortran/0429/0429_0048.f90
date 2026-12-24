@@ -12,6 +12,7 @@ a=10
 if (a/=10) print *,11
 !$omp barrier
 a=20
+!$omp barrier
 !$omp do lastprivate(a)
 do i=1,1
   a=30
@@ -29,6 +30,7 @@ a=10
 if (a/=10) print *,12
 !$omp barrier
 a=20
+!$omp barrier
 !$omp do lastprivate(a)
 do i=1,1
   a=30
@@ -46,6 +48,7 @@ a=10
 if (a/=10) print *,13
 !$omp barrier
 a=20
+!$omp barrier
 !$omp do lastprivate(a)
 do i=1,1
   a=30

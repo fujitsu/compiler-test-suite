@@ -13,9 +13,9 @@ i3=2
    enddo
    enddo
 !$omp endsimd
-if( i3 .ne. 3) print *,'ng3'
+if( i2 .ne. 3) print *,'ng301'
 !$omp  endparallel
-if( i3 .ne. 1) print *,'ng3'
+if( i3 .ne. 1) print *,'ng320'
 print *,"pass"
 end
 

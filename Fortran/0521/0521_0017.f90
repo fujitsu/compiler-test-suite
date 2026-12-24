@@ -17,9 +17,10 @@ i3=2
  enddo
  enddo
 !$omp endsimd
-if( i3 .ne. 11) print *,'ng3'
+if( i2 .ne. 11) print *,'ng3',i2
 !$omp  endcritical(k2)
 !$omp  endparallel
+if( i3 .ne. 1) print *,'ng4',i3
 print *,"pass"
 end
 

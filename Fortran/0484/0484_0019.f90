@@ -30,7 +30,7 @@ i3=2
  enddo
  enddo
 !$omp endsimd
-if( i3 .ne. 11) print *,"ng2"
+if( i2 .ne. 11) print *,"ng2"
 !$omp  endparallel
 if( i3 .ne. 1) print *,"ng3"
 

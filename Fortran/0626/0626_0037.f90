@@ -37,7 +37,6 @@ allocate(tb(3))
 tb(i3)%x1=1
 t%pb=>tb(1:3:2)
 call sbc(t)
-deallocate(t%pb)
 allocate(ext::tb(3))
 tb(i3)%x1=1
 tmp=>tb

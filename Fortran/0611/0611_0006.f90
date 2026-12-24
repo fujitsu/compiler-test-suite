@@ -1,6 +1,6 @@
 MODULE m1
 TYPE t1
-  INTEGER,POINTER:: x11(:,:,:)
+  INTEGER,POINTER:: x11(:,:,:)=>null()
   CONTAINS
     PROCEDURE:: t_prc=>prc
     GENERIC:: ASSIGNMENT(=) => t_prc
@@ -9,6 +9,9 @@ CONTAINS
 SUBROUTINE   prc(x,y)
   CLASS(t1),INTENT(OUT)::x
   CLASS(t1),INTENT(IN)::y
+  if (.not.associated(x%x11)) then
+    allocate(x%x11,mold=y%x11)
+  endif
   x%x11 = y%x11+100
 END SUBROUTINE
 END MODULE
@@ -28,6 +31,7 @@ END MODULE
 PROGRAM MAIN
 USE m2
 CALL s1
+print *,'pass'
 CONTAINS
 SUBROUTINE s1
   TYPE(t2),ALLOCATABLE:: v21(:),v22(:)
@@ -50,8 +54,8 @@ SUBROUTINE s1
   v21(2)%x22%x11(2,1,3)=60
   v22(1)=v21(1)
   v22(2)=v21(2)
-  IF (v22(2)%x21 .EQ. 12)PRINT *,'pass1/3'
-  IF (v22(1)%x22%x11(1,1,3) .EQ. 103)PRINT *,'pass2/3'
-  IF (v22(2)%x22%x11(1,1,3) .EQ. 130)PRINT *,'pass3/3'
+  IF (v22(2)%x21 /=   12)PRINT *,'NG  1/3'
+  IF (v22(1)%x22%x11(1,1,3) /=   103)PRINT *,'NG  2/3'
+  IF (v22(2)%x22%x11(1,1,3) /=   130)PRINT *,'NG  3/3'
 END SUBROUTINE
 END

@@ -13,11 +13,11 @@ i3=2
  enddo
  enddo
  enddo
-if (i3.ne.11) print *,'ng1'
+if (i2.ne.11) print *,'ng1'
 !$omp  endsections
 !$omp  endparallel
 !$omp endsingle
-if (i3.ne.1) print *,'ng2'
+if (i3.ne.1) print *,'ng2',i3
 
 
 

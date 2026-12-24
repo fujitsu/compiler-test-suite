@@ -38,7 +38,6 @@ tb(i3)%x1=1
 end select
 t%pb=>tb(1:3:2)
 call sbc(t)
-deallocate(t%pb)
 allocate(ext::tb(3))
 tmp=>tb
 select type(tmp)

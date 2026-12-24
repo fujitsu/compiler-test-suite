@@ -19,7 +19,7 @@ i3=2
  enddo
  enddo
 !$omp endsimd
-if( i3 .ne. 11) print *,'ng3'
+if( i2 .ne. 11) print *,'ng3'
 !$omp  endtask
 !$omp  endparallel
 print *,"pass"

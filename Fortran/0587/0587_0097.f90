@@ -1,4 +1,5 @@
 Module m1
+integer::check_value=0
 external::sub
  type ty
       procedure(),pointer,nopass :: ptr1=>s1
@@ -31,10 +32,12 @@ use m1
   if(obj%ptr3(jj).ne.7)print*,"101",obj%ptr3(jj)
   if(obj%ptr4(jj).ne.7)print*,"103",obj%ptr4(jj)
   if(jj .ne. 6)print*,"122"
-  print*,"Pass"
+  if(check_value/=10)print*,"122191"
+  print*,"pass"
 end
 
 subroutine sub(a)
+use m1,only:check_value
 integer::a
-print*,"sub"
+check_value=a
 end subroutine

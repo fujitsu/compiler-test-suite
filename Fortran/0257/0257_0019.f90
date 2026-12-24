@@ -1,13 +1,13 @@
 interface
 subroutine sub2(b,f)
 integer,optional:: b(3,3)
-integer*4::f
+integer(8)::f
 end subroutine
 end interface
 integer ::a(3,3)=reshape([1,2,3,4,5,6,7,8,9],[3,3])
 integer ::c(3,3)=reshape([1,2,3,4,5,6,7,8,9],[3,3])
 integer::k =1
-integer*4::l
+integer(8)::l
 l = loc(c)
  call sub(a(:,1:3:k))
  if (any(a /=reshape([21,22,23,24,25,26,27,28,29],[3,3]))) print *,102,a
@@ -19,7 +19,7 @@ l = loc(c)
 subroutine sub(b)
 integer,optional:: b(3,3)
 integer::p =1
-integer*4::q
+integer(8)::q
 q = loc(a)
  if(present(b))then
  if(loc(b).ne.loc(a))print*,"105"
@@ -32,7 +32,7 @@ q = loc(a)
   end
 subroutine sub2(b,f)
 integer,optional:: b(3,3)
-integer*4::f
+integer(8)::f
  if(present(b))then
  if(loc(b).ne.f)print*,"105"
  if(is_contiguous(b).neqv..true.)print*,"102"

@@ -4,7 +4,7 @@ module m1
      integer:: x2=2
   end type
  type y
-   integer:: y1
+   integer:: y1=0
    type(x),pointer:: y2=>null()
   end type
 contains
@@ -15,11 +15,11 @@ if (v1%y1/=0) print *,101
 if (associated(v1%y2)) print *,102
 call set(v1)
 allocate(v2)
-if (v2%y1/=0) print *,101
+if (v2%y1/=0) print *,1011
 if (associated(v2%y2)) print *,102
 call set(v2)
 allocate(v3)
-if (v3%y1/=0) print *,101
+if (v3%y1/=0) print *,1012
 if (associated(v3%y2)) print *,102
 call set(v3)
 deallocate(v1,v2,v3)
