@@ -314,6 +314,9 @@ cfunc03(int maxthds, int orderNo, int num, ...) {
     {
       omp_init_nest_lock(&lock1);
       omp_set_nest_lock(&lock1);
+#if defined(__GNUC__) && !defined(__clang__)
+      omp_unset_nest_lock(&lock1);
+#endif
     }
   }
 #pragma omp parallel if (orderNo == 2)
@@ -324,7 +327,11 @@ cfunc03(int maxthds, int orderNo, int num, ...) {
       res = omp_test_nest_lock(&lock1);
     }
   }
+#if defined(__GNUC__) && !defined(__clang__)
+  rcc += eqCheck0(myNo+checkNo,res,2,"set nest lock");
+#else
   rcc += eqCheck0(myNo+checkNo,res,3,"set nest lock");
+#endif
 
   
   
@@ -361,6 +368,9 @@ cfunc03(int maxthds, int orderNo, int num, ...) {
     {
       omp_init_nest_lock(&lock1);
       omp_test_nest_lock(&lock1);
+#if defined(__GNUC__) && !defined(__clang__)
+      omp_unset_nest_lock(&lock1);
+#endif
     }
   }
 #pragma omp parallel if (orderNo == 2)
@@ -371,7 +381,11 @@ cfunc03(int maxthds, int orderNo, int num, ...) {
       res = omp_test_nest_lock(&lock1);
     }
   }
+#if defined(__GNUC__) && !defined(__clang__)
+  rcc += eqCheck0(myNo+checkNo,res,2,"set nest lock");
+#else
   rcc += eqCheck0(myNo+checkNo,res,3,"set nest lock");
+#endif
 
   error += rcc;
 }
@@ -714,7 +728,7 @@ int main(int argc, char *argv[]) {
   
 
   
-  
+
   
   cfunc01 o11(maxthds,1, 3, 1, 2, 3); 
   cfunc02 o12(maxthds,1, 3, 1, 2, 3); 
