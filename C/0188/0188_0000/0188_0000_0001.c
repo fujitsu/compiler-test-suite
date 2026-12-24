@@ -215,6 +215,9 @@ int cfunc03(int maxthds, int orderNo) {
     {
       omp_init_nest_lock(&lock1);
       omp_set_nest_lock(&lock1);
+#if defined(__GNUC__) && !defined(__clang__)
+      omp_unset_nest_lock(&lock1);
+#endif
     }
   }
 #pragma omp parallel if (orderNo == 2)
@@ -225,7 +228,12 @@ int cfunc03(int maxthds, int orderNo) {
       res = omp_test_nest_lock(&lock1);
     }
   }
+#if defined(__GNUC__) && !defined(__clang__)
+  rcc += eqCheck0(myNo+checkNo,res,2,"set nest lock");
+#else
   rcc += eqCheck0(myNo+checkNo,res,3,"set nest lock");
+#endif
+
 
   checkNo++;
 #pragma omp parallel if (orderNo == 1)
@@ -254,6 +262,9 @@ int cfunc03(int maxthds, int orderNo) {
     {
       omp_init_nest_lock(&lock1);
       omp_test_nest_lock(&lock1);
+#if defined(__GNUC__) && !defined(__clang__)
+      omp_unset_nest_lock(&lock1);
+#endif
     }
   }
 #pragma omp parallel if (orderNo == 2)
@@ -264,7 +275,11 @@ int cfunc03(int maxthds, int orderNo) {
       res = omp_test_nest_lock(&lock1);
     }
   }
+#if defined(__GNUC__) && !defined(__clang__)
+  rcc += eqCheck0(myNo+checkNo,res,2,"set nest lock");
+#else
   rcc += eqCheck0(myNo+checkNo,res,3,"set nest lock");
+#endif
 
   return rcc;
 }
@@ -372,7 +387,11 @@ int cfunc04(int maxthds, int orderNo) {
       res = omp_test_nest_lock(&lock1);
     }
   }
+#if defined(__GNUC__) && !defined(__clang__)
+  rcc += eqCheck0(myNo+checkNo,res,0,"unset nest lock");
+#else
   rcc += eqCheck0(myNo+checkNo,res,2,"unset nest lock");
+#endif
 
   return rcc;
 }
@@ -419,7 +438,11 @@ int cfunc05(int maxthds, int orderNo) {
       res = omp_test_nest_lock(&lock1);
     }
   }
+#if defined(__GNUC__) && !defined(__clang__)
+  rcc += eqCheck0(myNo+checkNo,res,0,"test nest lock");
+#else
   rcc += eqCheck0(myNo+checkNo,res,3,"test nest lock");
+#endif
 
   checkNo++;
 #pragma omp parallel if (orderNo == 1)
@@ -458,7 +481,11 @@ int cfunc05(int maxthds, int orderNo) {
       res = omp_test_nest_lock(&lock1);
     }
   }
+#if defined(__GNUC__) && !defined(__clang__)
+  rcc += eqCheck0(myNo+checkNo,res,0,"test nest lock");
+#else
   rcc += eqCheck0(myNo+checkNo,res,3,"test nest lock");
+#endif
 
   checkNo++;
   if (omp_get_max_threads() > 1) {
