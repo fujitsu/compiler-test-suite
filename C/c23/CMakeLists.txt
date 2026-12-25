@@ -1,5 +1,6 @@
 set(c23_sources
     evaluation_formats.c
+    harmonizing_static_assert_with_c.c
 )
 
 foreach(src ${c23_sources})
