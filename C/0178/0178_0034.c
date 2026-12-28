@@ -38,8 +38,14 @@ typedef struct st5 {
 } st5;
 
 typedef struct st6 {
+#if defined(__GNUC__) && !defined(__clang__)
+	int int_len;
+	int i[0];
+#else
 	int i[0];
 	int int_len;
+#endif
+
 } st6;
 
 typedef struct st7 {
@@ -49,15 +55,27 @@ typedef struct st7 {
 } st7;
 
 typedef struct st8 {
+#if defined(__GNUC__) && !defined(__clang__)
+	long l_len;
+	st1 st[SIZE1];
+	long l[0];
+#else
 	long l[0];
 	long l_len;
 	st1 st[SIZE1];
+#endif
 } st8;
 
 typedef struct st9 {
+#if defined(__GNUC__) && !defined(__clang__)
+	long l_len;
+	st1 st[SIZE1];
+	unsigned long l[0];
+#else
 	unsigned long l[0];
 	long l_len;
 	st1 st[SIZE1];
+#endif
 } st9;
 
 
